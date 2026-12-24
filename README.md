@@ -1,29 +1,28 @@
-# X-band GaN power amplifier for a GEO satellite downlink
+# X-Band Satellite RF Payload
 
-A two-stage solid-state power amplifier for 7.25–7.75 GHz, sized to send 16APSK from geostationary orbit to a 2.4 m ground dish.
-This is a simulation and PCB design study. It has not been built.
+The RF side of a geostationary communications satellite: it receives at 7.9–8.4 GHz and transmits at 7.25–7.75 GHz through one 0.9 m dish.
+This is a simulation and design study. It has not been built.
 
-![The whole system: amplifier, control board, isolator and output filter](system.jpg)
+![Antenna, feed, filters and electronics](antenna.jpg)
 
-Both boards and the filter are drawn from their design files. The isolator, waveguide adapter and cables are generic shapes.
+The dish curve, horn, polarizer, filter lengths and both circuit boards come from their design files. The panel, legs, cables, waveguide arms and plain boxes are generic.
 
-**Full report: [X-Band_SSPA_Report.pdf](X-Band_SSPA_Report.pdf)** (30 pages)
+**Full report: [X-Band_Satellite_RF_Payload_Report.pdf](X-Band_Satellite_RF_Payload_Report.pdf)** (36 pages)
 
-| Simulated result | Value |
-|---|---|
-| Average output with 16APSK | 10 W |
-| Gain | 23–24 dB |
-| Efficiency at 10 W average | 27–32% |
-| Signal error (EVM) with predistortion | 2.5% or less |
-| Tolerance runs that met every requirement | 97 of 100 |
+![Block diagram](payload.png)
 
-## What's in the design
+| Part | Simulated result | Tools |
+|---|---|---|
+| Antenna | 35.2–35.7 dBi transmit, 35.9–36.7 dBi receive | HFSS feed, physical optics in Python |
+| Polarizer and horn | 25 dB between transmit and receive, axial ratio 0.6 dB | HFSS |
+| Receive filter | 0.17 dB loss mid-band, 49 dB blocking at 7.75 GHz | HFSS |
+| Low-noise amplifier | 38.7 dB gain, 0.55 dB noise figure | Circuit model in Python |
+| Power amplifier | 10 W average with 16APSK, 23–24 dB gain, 27–32% efficiency | Keysight ADS, Momentum, Icepak, KiCad |
+| Control board | Turn-on order and fault shutdown | LTspice, KiCad |
+| Output filter | 0.16 dB loss mid-band, 35 dB blocking at 7.9 GHz | HFSS |
+
+A 36 Msym/s 16APSK signal sent through the simulated chain, from ground to satellite to ground, arrives at about 15 dB. It needs 10.2 dB.
 
 ![Amplifier board](board.png)
 
-- **Amplifier:** MACOM CGHV1F006S driver and CGHV1F025S final on RO4350B, simulated in Keysight ADS with the copper solved in Momentum
-- **Heat:** the whole board in Ansys Icepak, at steady state and during warm-up
-- **Control board:** gate supply, turn-on order and fault shutdown, tested in LTspice and laid out in KiCad
-- **Output filter:** a nine-cavity waveguide filter in HFSS that blocks the satellite's receive band by 35 dB at 7.9 GHz
-
-The report also covers the link budget, load-pull, matching, predistortion, tolerances, cost, and what is not proven yet.
+The LNA has no ADS check or board layout yet, and the preamp and digital processor are not designed. The report lists everything that is not proven.
