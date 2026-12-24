@@ -3,9 +3,11 @@
 A two-stage solid-state power amplifier for 7.25–7.75 GHz, sized to send 16APSK from geostationary orbit to a 2.4 m ground dish.
 This is a simulation and PCB design study. It has not been built.
 
-![Amplifier board](board.png)
+![The whole system: amplifier, control board, isolator and output filter](system.jpg)
 
-**Full report: [X-Band_SSPA_Report.pdf](X-Band_SSPA_Report.pdf)** (29 pages)
+Both boards and the filter are drawn from their design files. The isolator, waveguide adapter and cables are generic shapes.
+
+**Full report: [X-Band_SSPA_Report.pdf](X-Band_SSPA_Report.pdf)** (30 pages)
 
 | Simulated result | Value |
 |---|---|
@@ -16,6 +18,8 @@ This is a simulation and PCB design study. It has not been built.
 | Tolerance runs that met every requirement | 97 of 100 |
 
 ## What's in the design
+
+![Amplifier board](board.png)
 
 - **Amplifier:** MACOM CGHV1F006S driver and CGHV1F025S final on RO4350B, simulated in Keysight ADS with the copper solved in Momentum
 - **Heat:** the whole board in Ansys Icepak, at steady state and during warm-up
